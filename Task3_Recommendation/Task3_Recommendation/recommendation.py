@@ -1,13 +1,28 @@
 movies = {
     "action": ["John Wick", "Mad Max"],
-    "comedy": ["Mask", "Home Alone"]
+    "comedy": ["The Mask", "Home Alone"],
+    "romance": ["The Notebook", "Titanic"],
+    "horror": ["The Conjuring", "Insidious"],
+    "sci-fi": ["Interstellar", "Inception"]
 }
 
-choice = input("Enter genre: ").lower()
+print("===== MOVIE RECOMMENDATION SYSTEM =====")
 
-if choice in movies:
-    print("Recommended:")
-    for m in movies[choice]:
-        print("-", m)
-else:
-    print("No data available")
+while True:
+    print("\nAvailable Genres:")
+    print("Action | Comedy | Romance | Horror | Sci-fi")
+    print("Type 'exit' to quit.")
+
+    choice = input("\nEnter your preferred genre: ").lower().strip()
+
+    if choice == "exit":
+        print("Thank you for using Movie Recommendation System!")
+        break
+
+    if choice in movies:
+        print("\nRecommended Movies for", choice.title(), ":")
+        for movie in movies[choice]:
+            print("-", movie)
+    else:
+        print("\nSorry! Genre not available. Please try again.")
+
